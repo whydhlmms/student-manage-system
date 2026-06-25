@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.control.cell.PropertyValueFactory?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<AnchorPane prefHeight="700.0" prefWidth="1000.0" xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.student.controller.CollegeController">
+   <children>
+      <!-- 搜索区域 -->
+      <AnchorPane layoutX="0.0" layoutY="0.0" prefHeight="80.0" prefWidth="1000.0" styleClass="search-card">
+         <children>
+            <HBox alignment="CENTER_LEFT" layoutX="20.0" layoutY="20.0" prefHeight="40.0" prefWidth="960.0" spacing="10.0">
+               <children>
+                  <Label text="学院名称：" styleClass="form-label" />
+                  <TextField fx:id="searchNameField" promptText="请输入学院名称" styleClass="search-input" prefWidth="200.0" />
+                  <Button text="🔍 搜索" styleClass="btn-primary btn-sm" onAction="#handleSearch" />
+                  <Button text="🔄 重置" styleClass="btn-default btn-sm" onAction="#handleReset" />
+               </children>
+            </HBox>
+         </children>
+      </AnchorPane>
+      
+      <!-- 操作按钮区域 -->
+      <HBox alignment="CENTER_LEFT" layoutX="0.0" layoutY="90.0" prefHeight="40.0" prefWidth="1000.0" spacing="10.0">
+         <children>
+            <Button text="➕ 新增学院" styleClass="btn-primary" onAction="#handleAdd" />
+            <Label fx:id="totalCountLabel" text="共 0 条数据" styleClass="total-count" />
+         </children>
+      </HBox>
+      
+      <!-- 表格区域 -->
+      <AnchorPane layoutX="0.0" layoutY="140.0" prefHeight="480.0" prefWidth="1000.0" styleClass="table-card">
+         <children>
+            <TableView fx:id="collegeTable" prefHeight="480.0" prefWidth="1000.0" styleClass="data-table">
+               <columns>
+                  <TableColumn text="学院名称" prefWidth="250.0">
+                     <cellValueFactory>
+                        <PropertyValueFactory property="collegeName" />
+                     </cellValueFactory>
+                  </TableColumn>
+                  <TableColumn text="负责人" prefWidth="150.0">
+                     <cellValueFactory>
+                        <PropertyValueFactory property="director" />
+                     </cellValueFactory>
+                  </TableColumn>
+                  <TableColumn text="班级数" prefWidth="150.0">
+                     <cellValueFactory>
+                        <PropertyValueFactory property="classCount" />
+                     </cellValueFactory>
+                  </TableColumn>
+                  <TableColumn text="学生数" prefWidth="150.0">
+                     <cellValueFactory>
+                        <PropertyValueFactory property="studentCount" />
+                     </cellValueFactory>
+                  </TableColumn>
+                  <TableColumn text="创建时间" prefWidth="200.0">
+                     <cellValueFactory>
+                        <PropertyValueFactory property="createTime" />
+                     </cellValueFactory>
+                  </TableColumn>
+                  <TableColumn text="操作" prefWidth="100.0">
+                     <cellValueFactory>
+                        <PropertyValueFactory property="collegeId" />
+                     </cellValueFactory>
+                  </TableColumn>
+               </columns>
+            </TableView>
+         </children>
+      </AnchorPane>
+      
+      <!-- 分页区域 -->
+      <HBox alignment="CENTER" layoutX="0.0" layoutY="630.0" prefHeight="40.0" prefWidth="1000.0" spacing="10.0">
+         <children>
+            <Button fx:id="firstPageBtn" text="首页" styleClass="btn-page" onAction="#handleFirstPage" />
+            <Button fx:id="prevPageBtn" text="上一页" styleClass="btn-page" onAction="#handlePrevPage" />
+            <Label fx:id="pageInfoLabel" text="第 1 / 1 页" styleClass="page-info" />
+            <Button fx:id="nextPageBtn" text="下一页" styleClass="btn-page" onAction="#handleNextPage" />
+            <Button fx:id="lastPageBtn" text="末页" styleClass="btn-page" onAction="#handleLastPage" />
+         </children>
+      </HBox>
+   </children>
+</AnchorPane>

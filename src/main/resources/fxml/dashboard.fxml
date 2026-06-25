@@ -1,0 +1,163 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<AnchorPane prefHeight="700.0" prefWidth="1000.0" xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.student.controller.DashboardController">
+   <children>
+      <!-- 统计卡片区域 -->
+      <HBox layoutX="0.0" layoutY="0.0" prefHeight="120.0" prefWidth="1000.0" spacing="20.0">
+         <children>
+            <!-- 总学生数 -->
+            <AnchorPane styleClass="stat-card stat-card-blue" prefHeight="120.0" prefWidth="235.0">
+               <children>
+                  <VBox layoutX="20.0" layoutY="20.0" spacing="10.0">
+                     <children>
+                        <Label text="总学生数" styleClass="stat-label">
+                           <font>
+                              <Font size="14.0" />
+                           </font>
+                        </Label>
+                        <Label fx:id="totalStudentLabel" text="0" styleClass="stat-value">
+                           <font>
+                              <Font name="System Bold" size="32.0" />
+                           </font>
+                        </Label>
+                     </children>
+                  </VBox>
+                  <Label text="👨‍🎓" layoutX="180.0" layoutY="35.0" styleClass="stat-icon">
+                     <font>
+                        <Font size="40.0" />
+                     </font>
+                  </Label>
+               </children>
+            </AnchorPane>
+            
+            <!-- 总班级数 -->
+            <AnchorPane styleClass="stat-card stat-card-green" prefHeight="120.0" prefWidth="235.0">
+               <children>
+                  <VBox layoutX="20.0" layoutY="20.0" spacing="10.0">
+                     <children>
+                        <Label text="总班级数" styleClass="stat-label">
+                           <font>
+                              <Font size="14.0" />
+                           </font>
+                        </Label>
+                        <Label fx:id="totalClassLabel" text="0" styleClass="stat-value">
+                           <font>
+                              <Font name="System Bold" size="32.0" />
+                           </font>
+                        </Label>
+                     </children>
+                  </VBox>
+                  <Label text="🏫" layoutX="180.0" layoutY="35.0" styleClass="stat-icon">
+                     <font>
+                        <Font size="40.0" />
+                     </font>
+                  </Label>
+               </children>
+            </AnchorPane>
+            
+            <!-- 总学院数 -->
+            <AnchorPane styleClass="stat-card stat-card-orange" prefHeight="120.0" prefWidth="235.0">
+               <children>
+                  <VBox layoutX="20.0" layoutY="20.0" spacing="10.0">
+                     <children>
+                        <Label text="总学院数" styleClass="stat-label">
+                           <font>
+                              <Font size="14.0" />
+                           </font>
+                        </Label>
+                        <Label fx:id="totalCollegeLabel" text="0" styleClass="stat-value">
+                           <font>
+                              <Font name="System Bold" size="32.0" />
+                           </font>
+                        </Label>
+                     </children>
+                  </VBox>
+                  <Label text="🎓" layoutX="180.0" layoutY="35.0" styleClass="stat-icon">
+                     <font>
+                        <Font size="40.0" />
+                     </font>
+                  </Label>
+               </children>
+            </AnchorPane>
+            
+            <!-- 今日新增 -->
+            <AnchorPane styleClass="stat-card stat-card-red" prefHeight="120.0" prefWidth="235.0">
+               <children>
+                  <VBox layoutX="20.0" layoutY="20.0" spacing="10.0">
+                     <children>
+                        <Label text="今日新增" styleClass="stat-label">
+                           <font>
+                              <Font size="14.0" />
+                           </font>
+                        </Label>
+                        <Label fx:id="todayNewLabel" text="0" styleClass="stat-value">
+                           <font>
+                              <Font name="System Bold" size="32.0" />
+                           </font>
+                        </Label>
+                     </children>
+                  </VBox>
+                  <Label text="📈" layoutX="180.0" layoutY="35.0" styleClass="stat-icon">
+                     <font>
+                        <Font size="40.0" />
+                     </font>
+                  </Label>
+               </children>
+            </AnchorPane>
+         </children>
+      </HBox>
+      
+      <!-- 快速搜索区域 -->
+      <AnchorPane layoutX="0.0" layoutY="150.0" prefHeight="80.0" prefWidth="1000.0" styleClass="search-card">
+         <children>
+            <HBox alignment="CENTER_LEFT" layoutX="20.0" layoutY="20.0" prefHeight="40.0" prefWidth="960.0" spacing="15.0">
+               <children>
+                  <Label text="快速搜索：" styleClass="search-label">
+                     <font>
+                        <Font size="14.0" />
+                     </font>
+                  </Label>
+                  <TextField fx:id="searchStuNoField" promptText="输入学号" styleClass="search-input" prefWidth="180.0" />
+                  <Button text="搜索学生" styleClass="btn-primary btn-sm" onAction="#handleSearchStudent" />
+                  <Label text="|" styleClass="search-divider" />
+                  <Button text="📥 导入Excel" styleClass="btn-success btn-sm" onAction="#handleImportExcel" />
+                  <Button text="📤 导出Excel" styleClass="btn-warning btn-sm" onAction="#handleExportExcel" />
+               </children>
+            </HBox>
+         </children>
+      </AnchorPane>
+      
+      <!-- 最近操作日志区域 -->
+      <AnchorPane layoutX="0.0" layoutY="250.0" prefHeight="430.0" prefWidth="1000.0" styleClass="log-card">
+         <children>
+            <VBox layoutX="20.0" layoutY="20.0" prefHeight="390.0" prefWidth="960.0" spacing="15.0">
+               <children>
+                  <HBox alignment="CENTER_LEFT" prefHeight="30.0" prefWidth="960.0">
+                     <children>
+                        <Label text="最近事务" styleClass="card-title">
+                           <font>
+                              <Font name="System Bold" size="16.0" />
+                           </font>
+                        </Label>
+                     </children>
+                  </HBox>
+                  <VBox fx:id="recentLogList" prefHeight="340.0" prefWidth="960.0" spacing="10.0">
+                     <children>
+                        <!-- 动态填充日志列表 -->
+                     </children>
+                  </VBox>
+               </children>
+            </VBox>
+         </children>
+      </AnchorPane>
+   </children>
+</AnchorPane>

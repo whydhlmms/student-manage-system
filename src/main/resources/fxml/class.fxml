@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.control.cell.PropertyValueFactory?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<AnchorPane prefHeight="700.0" prefWidth="1000.0" xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.student.controller.ClassController">
+   <children>
+      <!-- 搜索区域 -->
+      <AnchorPane layoutX="0.0" layoutY="0.0" prefHeight="80.0" prefWidth="1000.0" styleClass="search-card">
+         <children>
+            <HBox alignment="CENTER_LEFT" layoutX="20.0" layoutY="20.0" prefHeight="40.0" prefWidth="960.0" spacing="10.0">
+               <children>
+                  <Label text="班级名称：" styleClass="form-label" />
+                  <TextField fx:id="searchNameField" promptText="请输入班级名称" styleClass="search-input" prefWidth="150.0" />
+                  <Label text="所属学院：" styleClass="form-label" />
+                  <ComboBox fx:id="searchCollegeCombo" promptText="全部" styleClass="search-combo" prefWidth="150.0" />
+                  <Label text="年级：" styleClass="form-label" />
+                  <ComboBox fx:id="searchGradeCombo" promptText="全部" styleClass="search-combo" prefWidth="100.0" />
+                  <Button text="🔍 搜索" styleClass="btn-primary btn-sm" onAction="#handleSearch" />
+                  <Button text="🔄 重置" styleClass="btn-default btn-sm" onAction="#handleReset" />
+               </children>
+            </HBox>
+         </children>
+      </AnchorPane>
+      
+      <!-- 操作按钮区域 -->
+      <HBox alignment="CENTER_LEFT" layoutX="0.0" layoutY="90.0" prefHeight="40.0" prefWidth="1000.0" spacing="10.0">
+         <children>
+            <Button text="➕ 新增班级" styleClass="btn-primary" onAction="#handleAdd" />
+            <Label fx:id="totalCountLabel" text="共 0 条数据" styleClass="total-count" />
+         </children>
+      </HBox>
+      
+      <!-- 表格区域 -->
+      <AnchorPane layoutX="0.0" layoutY="140.0" prefHeight="480.0" prefWidth="1000.0" styleClass="table-card">
+         <children>
+            <TableView fx:id="classTable" prefHeight="480.0" prefWidth="1000.0" styleClass="data-table">
+               <columns>
+                  <TableColumn text="班级名称" prefWidth="150.0">
+                     <cellValueFactory>
+                        <PropertyValueFactory property="className" />
+                     </cellValueFactory>
+                  </TableColumn>
+                  <TableColumn text="年级" prefWidth="100.0">
+                     <cellValueFactory>
+                        <PropertyValueFactory property="grade" />
+                     </cellValueFactory>
+                  </TableColumn>
+                  <TableColumn text="专业" prefWidth="150.0">
+                     <cellValueFactory>
+                        <PropertyValueFactory property="major" />
+                     </cellValueFactory>
+                  </TableColumn>
+                  <TableColumn text="所属学院" prefWidth="150.0">
+                     <cellValueFactory>
+                        <PropertyValueFactory property="collegeName" />
+                     </cellValueFactory>
+                  </TableColumn>
+                  <TableColumn text="班主任" prefWidth="100.0">
+                     <cellValueFactory>
+                        <PropertyValueFactory property="headTeacher" />
+                     </cellValueFactory>
+                  </TableColumn>
+                  <TableColumn text="人数" prefWidth="80.0">
+                     <cellValueFactory>
+                        <PropertyValueFactory property="studentCount" />
+                     </cellValueFactory>
+                  </TableColumn>
+                  <TableColumn text="男生" prefWidth="70.0">
+                     <cellValueFactory>
+                        <PropertyValueFactory property="maleCount" />
+                     </cellValueFactory>
+                  </TableColumn>
+                  <TableColumn text="女生" prefWidth="70.0">
+                     <cellValueFactory>
+                        <PropertyValueFactory property="femaleCount" />
+                     </cellValueFactory>
+                  </TableColumn>
+                  <TableColumn text="操作" prefWidth="130.0">
+                     <cellValueFactory>
+                        <PropertyValueFactory property="classId" />
+                     </cellValueFactory>
+                  </TableColumn>
+               </columns>
+            </TableView>
+         </children>
+      </AnchorPane>
+      
+      <!-- 分页区域 -->
+      <HBox alignment="CENTER" layoutX="0.0" layoutY="630.0" prefHeight="40.0" prefWidth="1000.0" spacing="10.0">
+         <children>
+            <Button fx:id="firstPageBtn" text="首页" styleClass="btn-page" onAction="#handleFirstPage" />
+            <Button fx:id="prevPageBtn" text="上一页" styleClass="btn-page" onAction="#handlePrevPage" />
+            <Label fx:id="pageInfoLabel" text="第 1 / 1 页" styleClass="page-info" />
+            <Button fx:id="nextPageBtn" text="下一页" styleClass="btn-page" onAction="#handleNextPage" />
+            <Button fx:id="lastPageBtn" text="末页" styleClass="btn-page" onAction="#handleLastPage" />
+         </children>
+      </HBox>
+   </children>
+</AnchorPane>

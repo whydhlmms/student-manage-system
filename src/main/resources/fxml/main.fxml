@@ -1,0 +1,138 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<AnchorPane prefHeight="800.0" prefWidth="1280.0" styleClass="main-bg" xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.student.controller.MainController">
+   <children>
+      <!-- 左侧导航栏 -->
+      <AnchorPane layoutX="0.0" layoutY="0.0" prefHeight="800.0" prefWidth="240.0" styleClass="sidebar">
+         <children>
+            <!-- Logo区域 -->
+            <VBox alignment="CENTER" layoutX="0.0" layoutY="0.0" prefHeight="80.0" prefWidth="240.0" spacing="10.0">
+               <children>
+                  <HBox alignment="CENTER" spacing="10.0">
+                     <children>
+                        <ImageView fitHeight="36.0" fitWidth="36.0" pickOnBounds="true" preserveRatio="true">
+                           <image>
+                              <Image url="@../images/logo.png" />
+                           </image>
+                        </ImageView>
+                        <Label text="学籍管理系统" styleClass="sidebar-title">
+                           <font>
+                              <Font name="System Bold" size="18.0" />
+                           </font>
+                        </Label>
+                     </children>
+                  </HBox>
+               </children>
+            </VBox>
+            
+            <!-- 菜单列表 -->
+            <VBox layoutX="0.0" layoutY="100.0" prefHeight="500.0" prefWidth="240.0" spacing="5.0">
+               <children>
+                  <HBox fx:id="menuDashboard" alignment="CENTER_LEFT" styleClass="menu-item menu-item-active" prefHeight="50.0" prefWidth="240.0" spacing="15.0" onMouseClicked="#handleMenuDashboard">
+                     <children>
+                        <Label text="📊" styleClass="menu-icon" />
+                        <Label text="首页仪表盘" styleClass="menu-text" />
+                     </children>
+                     <padding>
+                        <Insets left="30.0" />
+                     </padding>
+                  </HBox>
+                  <HBox fx:id="menuStudent" alignment="CENTER_LEFT" styleClass="menu-item" prefHeight="50.0" prefWidth="240.0" spacing="15.0" onMouseClicked="#handleMenuStudent">
+                     <children>
+                        <Label text="👨‍🎓" styleClass="menu-icon" />
+                        <Label text="学生管理" styleClass="menu-text" />
+                     </children>
+                     <padding>
+                        <Insets left="30.0" />
+                     </padding>
+                  </HBox>
+                  <HBox fx:id="menuClass" alignment="CENTER_LEFT" styleClass="menu-item" prefHeight="50.0" prefWidth="240.0" spacing="15.0" onMouseClicked="#handleMenuClass">
+                     <children>
+                        <Label text="🏫" styleClass="menu-icon" />
+                        <Label text="班级管理" styleClass="menu-text" />
+                     </children>
+                     <padding>
+                        <Insets left="30.0" />
+                     </padding>
+                  </HBox>
+                  <HBox fx:id="menuCollege" alignment="CENTER_LEFT" styleClass="menu-item" prefHeight="50.0" prefWidth="240.0" spacing="15.0" onMouseClicked="#handleMenuCollege">
+                     <children>
+                        <Label text="🎓" styleClass="menu-icon" />
+                        <Label text="学院管理" styleClass="menu-text" />
+                     </children>
+                     <padding>
+                        <Insets left="30.0" />
+                     </padding>
+                  </HBox>
+                  <HBox fx:id="menuLog" alignment="CENTER_LEFT" styleClass="menu-item" prefHeight="50.0" prefWidth="240.0" spacing="15.0" onMouseClicked="#handleMenuLog">
+                     <children>
+                        <Label text="📝" styleClass="menu-icon" />
+                        <Label text="操作日志" styleClass="menu-text" />
+                     </children>
+                     <padding>
+                        <Insets left="30.0" />
+                     </padding>
+                  </HBox>
+               </children>
+            </VBox>
+         </children>
+      </AnchorPane>
+      
+      <!-- 右侧主内容区 -->
+      <AnchorPane layoutX="240.0" layoutY="0.0" prefHeight="800.0" prefWidth="1040.0">
+         <children>
+            <!-- 顶部标题栏 -->
+            <AnchorPane layoutX="0.0" layoutY="0.0" prefHeight="60.0" prefWidth="1040.0" styleClass="header-bar">
+               <children>
+                  <Label fx:id="pageTitle" text="首页仪表盘" layoutX="30.0" layoutY="18.0" styleClass="page-title">
+                     <font>
+                        <Font name="System Bold" size="18.0" />
+                     </font>
+                  </Label>
+                  <Label fx:id="currentTimeLabel" text="" layoutX="400.0" layoutY="20.0" styleClass="header-time">
+                     <font>
+                        <Font size="14.0" />
+                     </font>
+                  </Label>
+                  <HBox alignment="CENTER_RIGHT" layoutX="750.0" layoutY="10.0" prefHeight="40.0" prefWidth="260.0" spacing="15.0">
+                     <children>
+                        <Label fx:id="adminNameLabel" text="管理员" styleClass="header-username">
+                           <font>
+                              <Font size="14.0" />
+                           </font>
+                        </Label>
+                        <ImageView fitHeight="36.0" fitWidth="36.0" pickOnBounds="true" preserveRatio="true" styleClass="avatar-img">
+                           <image>
+                              <Image url="@../images/avatar.png" />
+                           </image>
+                        </ImageView>
+                        <Label text="退出" styleClass="logout-btn" onMouseClicked="#handleLogout">
+                           <font>
+                              <Font size="13.0" />
+                           </font>
+                        </Label>
+                     </children>
+                  </HBox>
+               </children>
+            </AnchorPane>
+            
+            <!-- 内容区域 -->
+            <AnchorPane fx:id="contentPane" layoutX="0.0" layoutY="60.0" prefHeight="740.0" prefWidth="1040.0" styleClass="content-area">
+               <padding>
+                  <Insets top="20.0" right="20.0" bottom="20.0" left="20.0" />
+               </padding>
+            </AnchorPane>
+         </children>
+      </AnchorPane>
+   </children>
+</AnchorPane>
